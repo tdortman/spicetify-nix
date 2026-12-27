@@ -1,4 +1,8 @@
-{ sources }:
+{
+  sources,
+  fetchzip,
+  historyInSidebar,
+}:
 {
   ncsVisualizer = {
     name = "ncs-visualizer";
@@ -31,7 +35,8 @@
     name = "lyrics-plus";
   };
   historyInSidebar = {
-    src = sources.historySidebarSrc;
+    # Only published as a release asset, which npins cannot track; updated by the fetcher.
+    src = fetchzip historyInSidebar;
     name = "History";
   };
   betterLibrary = {

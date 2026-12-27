@@ -31,7 +31,7 @@ lib.fix (
 
     themes = callPackages ./themes.nix { };
 
-    apps = callPackages ./apps.nix { };
+    apps = callPackages ./apps.nix { inherit (json) historyInSidebar; };
 
     test =
       let

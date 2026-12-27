@@ -252,6 +252,8 @@ struct Output {
     // apps: HashMap<String, AppOutput>,
     // themes: HashMap<String, ThemeOutput>,
     snippets: HashMap<String, String>,
+    #[serde(rename = "historyInSidebar")]
+    history_in_sidebar: FetchURL,
 }
 
 fn sanitize_name(name: impl AsRef<str>) -> String {
@@ -408,6 +410,34 @@ where
     outputs
 }
 
+/// Newest `<name>.zip` from a repo that tags its releases `<name>-v<version>`.
+// shortcut: only checks the newest 100 releases, paginate if the repo outgrows that
+async fn get_release_zip(crab: &Octocrab, owner: &str, repo: &str, name: &str) -> FetchURL {
+    let tag_prefix = format!("{name}-v");
+    let asset_name = format!("{name}.zip");
+
+    let release = crab
+        .repos(owner, repo)
+        .releases()
+        .list()
+        .per_page(100)
+        .send()
+        .await
+        .expect("Could not list releases")
+        .items
+        .into_iter()
+        .find(|r| !r.prerelease && r.tag_name.starts_with(&tag_prefix))
+        .unwrap_or_else(|| panic!("no {tag_prefix}* release in {owner}/{repo}"));
+
+    let asset = release
+        .assets
+        .iter()
+        .find(|a| a.name == asset_name)
+        .unwrap_or_else(|| panic!("no {asset_name} in release {}", release.tag_name));
+
+    FetchURL::from_url(asset.browser_download_url.as_str())
+}
+
 #[tokio::main]
 async fn main() {
     let crab = Octocrab::builder()
@@ -471,6 +501,13 @@ async fn main() {
         // apps: output.1,
         // themes: output.2,
         snippets: snippets_output,
+        history_in_sidebar: get_release_zip(
+            &crab,
+            "Bergbok",
+            "Spicetify-Creations",
+            "history-shortcut",
+        )
+        .await,
     };
 
     let output = File::create("generated.json").expect("can't create generated.json");
