@@ -98,7 +98,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Lucid Theme for Spicetify";
-    homepage = "https://gitlab.com/sanoojes/spicetify-lucid";
+    homepage = "https://github.com/sanoojes/spicetify-lucid";
     license = lib.licenses.agpl3Only;
     maintainers = [ ];
     platforms = [

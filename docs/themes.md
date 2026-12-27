@@ -170,8 +170,8 @@ Another Spicetify theme inspired by Microsoft's Fluent Design System.
 ### lucid
 
 A minimal and dynamic Bloom-inspired theme for Spicetify.
-[Source](https://gitlab.com/sanoojes/spicetify-lucid)
-![preview](https://gitlab.com/sanoojes/spicetify-lucid/-/raw/main/assets/images/base.png)
+[Source](https://github.com/sanoojes/spicetify-lucid)
+![preview](https://github.com/sanoojes/spicetify-lucid/blob/main/assets/images/base.png?raw=true)
 
 ### hazy
 

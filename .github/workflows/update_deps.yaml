@@ -55,6 +55,15 @@ jobs:
               echo "EOF"
             } >> "$GITHUB_OUTPUT"
           fi
+      - name: lucid
+        run: |
+          set -euxo pipefail
+          # An empty hash makes nix report the real one
+          sed -i 's|outputHash = ".*"|outputHash = ""|' pkgs/lucid.nix
+          HASH="$(nix build --no-link .#themes.lucid.src.node_modules 2>&1 | tee /dev/stderr | sed -n 's/.*got: *//p' || true)"
+          sed -i "s|outputHash = \"\"|outputHash = \"$HASH\"|" pkgs/lucid.nix
+          nix build --no-link .#themes.lucid.src.node_modules
+          git add pkgs/lucid.nix
       - name: fetcher
         run: |
           set -euxo pipefail

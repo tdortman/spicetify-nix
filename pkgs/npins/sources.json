@@ -357,15 +357,15 @@
     "lucidSrc": {
       "type": "Git",
       "repository": {
-        "type": "GitLab",
-        "repo_path": "sanoojes/spicetify-lucid",
-        "server": "https://gitlab.com/"
+        "type": "GitHub",
+        "owner": "sanoojes",
+        "repo": "spicetify-lucid"
       },
       "branch": "main",
       "submodules": false,
-      "revision": "20e8dbb4d06de80b9ebdac9c9ca588cbfdb3f080",
-      "url": "https://gitlab.com/api/v4/projects/sanoojes%2Fspicetify-lucid/repository/archive.tar.gz?sha=20e8dbb4d06de80b9ebdac9c9ca588cbfdb3f080",
-      "hash": "sha256-gG59J/RuGn8C676bUKDUtry0jZ4F6ZsHM4BNKAuZ1JY="
+      "revision": "6262e339b849fcee663e6d39a3f47909bb7b15c3",
+      "url": "https://github.com/sanoojes/spicetify-lucid/archive/6262e339b849fcee663e6d39a3f47909bb7b15c3.tar.gz",
+      "hash": "sha256-CkwH6/5FQe1V7O5a1Vv5e0fiREcTc+5chXOQftjR9pU="
     },
     "marketplaceSrc": {
       "type": "Git",
